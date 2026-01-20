@@ -1,0 +1,19 @@
+---
+title: "Lab 12"
+format: html
+editor: source
+bibliography: lab12.bib
+csl: apa.csl
+---
+
+According to @lum2016predict, algorithmic bias occurs in the Oakland police department.
+
+Algorithmic bias occurs in the Oakland police department [@lum2016predict].
+
+The above citations are found in the text document lab12.bib- in lab12.bib is the BibTex citation google scholar gave us!
+
+
+https://www.zotero.org/styles?q=american%20psyc 
+
+To find .csl file to change style. Make sure to put .csl file in the folder you are working in so R can find it.
+

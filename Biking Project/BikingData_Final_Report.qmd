@@ -1,0 +1,116 @@
+---
+title: "Final Selected Data Set: Data on Rented Bikes in Seoul, South Korea"
+author: Ella Sommerfeld, Taylor Ang, Tajhini Brown
+format: html
+editor: source
+bibliography: bikeSDS100.bib
+embed-resources: true
+---
+
+# Introduction to the Data
+
+```{r}
+library(tidyverse)
+library(googlesheets4)
+library(janitor)
+```
+
+```{r}
+# echo: false 
+# warning: false
+# eval: false
+raw_bike <- "SeoulBikeData.csv"
+bike <- read_csv(raw_bike, locale=locale(encoding="latin1"))
+bikes <- clean_names(bike)
+```
+
+The data used in this project comes from [here](https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand) and was collected from 2017-2018. This is data collected by the Seoul Metropolitan Government on their bike rental service Ddareungi. Each row is an hour out of the day, the columns summarize what the conditions were like at that hour. The data was recorded for 24 hours each day. For example in the first row on January 12, 2017 254 bikes were rented at midnight. Meaning 254 were currently not checked into the bike rental service and were being used by customers. The temperature was -5.2 degrees Celsius, humidity was at 37%, the wind speed was 2.2 meters/second, visibility was at 2000 (at 10 m), the dew point temperature was -17.6 degrees Celsius, there was no solar radiation, no rainfall, no snowfall, it was winter, not a holiday, and the bike rental service was open. Stack Overflow was used to help import the data [@stack].
+
+# Data Impact and Use for SDS 100
+
+Although this data set only a few categorical variables, it contains a lot of continuous variables. This would work well for instructing students how to make tables or graphs, such as in lab #3 and lab #10, or introducing the topic of selecting variables to create summary statistics (lab #5). It is also quite simple to understand; our other data sets were either more complicated or required more background knowledge to fully understand the data sets, so it would be easily understood by SDS 100 students that are all coming from many different backgrounds. 
+
+
+
+# Summary Statistics & Tables
+
+```{r}
+var_names <- colnames(bikes)
+```
+
+The data contains variable names are date, temperature_c, visibility_10m, rainfall_mm, holiday, rented_bike_count, humidity_percent, dew_point_temperature_c, snowfall_cm, functioning_day, hour, wind_speed_m_s, solar radiation_mj_m2, and seasons.
+
+Based on these names, I expect mostly numerical data, with some categorical ones (such as seasons).
+
+```{r}
+glimpse(bikes)
+```
+
+The data set variables seemed to have met my expectations. It contains mostly numerical data. The holiday and functioning_day are categorical, which was something I did not expect.
+
+```{r}
+bikes |> 
+  summarize(mean_temperature_c = mean(temperature_c))
+bikes |> 
+  summarize(mean_snowfall_cm = mean(snowfall_cm)) 
+bikes|>
+  summarize(mean_rented_bike_count = mean(rented_bike_count))
+bikes |> 
+  group_by(seasons)|>
+  summarize(rented_bike_count=n())
+bikes |> 
+  group_by(functioning_day)|>
+  summarize(rented_bike_count=n())
+
+
+```
+
+Using some of these variables, numerical summaries were created. Some of the information gathered includes the mean temperature which is 12.9 degrees C, and the mean snowfall amount which is 0.0751 cm. Categorical summaries were also created using these variables. From this, it was gathered that there are 2160 winter days and 8465 functioning days represented in this data set.
+
+# Basic Graphics
+
+```{r}
+#| label: fig-serv_avail
+#| fig-cap: "A Plot of Service Availability"
+#| skimr_include_summary: false
+bikes |> 
+  ggplot(aes(x = functioning_day)) + 
+  geom_bar() +
+  labs(title = "Frequency of Bike Service Availability", x = "Service Availability", y = "Frequency")
+```
+
+To continue an investigation into this data set, several data visualizations were created.
+
+@fig-serv_avail uses the categorical variable, functioning_day. This plot shows the frequency at which the bike service was available. The days the bike service was available were significantly greater than the days that it was not.
+
+```{r}
+#| label: fig-bike_count_temp
+#| fig-cap: "A Plot of Rented Bike Count vs Temp"
+#| skimr_include_summary: false
+bikes |>
+  ggplot(aes(x = temperature_c, y = rented_bike_count))+
+  geom_point(size = 0.5) + 
+  labs(title = "The Number of Bikes at Different Temperatures", x = "Temperature in Celcius", y = "Number of Rented Bikes")
+```
+
+@fig-bike_count_temp uses the numerical variables: rented_bike_count and temperature_c. This plot shows the proportional relationship between the number of bikes rented and the temperature on that day. The plot shows that as the temperature increased so did the number of bikes rented.
+
+```{r}
+#| label: fig-bike_count_temp_season
+#| fig-cap: "A Plot of Rented Bike Count vs Temp by Season"
+#| skimr_include_summary: false
+bikes |>
+  ggplot(aes(x = temperature_c, y = rented_bike_count, color = seasons))+
+  geom_point(size = 0.7) + 
+  labs(title = "The Number of Bikes at Different Temperatures", x = "Temperature in Celcius", y = "Number of Rented Bikes", color = "Season") 
+```
+
+@fig-bike_count_temp_season uses the variables rented_bike_count, temperature_c, and seasons. This plot shows the proportional relationship between the number of bikes rented and the temperature on that day grouped by season. This data shows that winter days had the least amount of bikes rented and summer had the greatest. Spring and Autumn had relatively the same distribution.
+
+# Ethics
+
+As we close our investigation into this data set, the ethics of our investigation and the use of the data set must be considered.
+
+This data is about the company Seoul Bicycle which works under the Seoul Metropolitan Government and was sourced from the UC Irvine Machine Learning Repository [@misc_seoul_bike_sharing_demand_560]. The purpose of collecting this data was to better predict the demand for rental bikes in Seoul depending on certain factors [@misc_seoul_bike_sharing_demand_560]. This data set can be used to predict given certain characteristics of a day how many bikes are expected to be rented. It could also be used to see what impacts people's decisions to rent a bike (i.e if it is 20 degrees Celsius are people likely to rent a bike?) The data does not track individual people renting a bike however, it does track general trends of the people of Seoul. While each area where you can rent a bike is not a part of this data set it can be assumed that you could estimate how many people would be at each bike rental station at a given hour of the day which could be harmful to know.
+
+

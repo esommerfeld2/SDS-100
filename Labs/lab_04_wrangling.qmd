@@ -1,0 +1,153 @@
+---
+title: 'Lab 4: Introduction to Data Wrangling'
+format:
+  html:
+    embed-resources: true
+knitr:
+  opts_chunk:
+    message: false
+---
+
+###### Question
+
+::: question
+Use the code below to:
+
+1. Load the tidyverse package.
+2. Import the `acs12` data from the openintro package, and assign it to an object called `acs_df` in your environment.
+:::
+
+
+```{r}
+#| document: show
+#| code-fold: show
+#| message: false
+#| warning: false
+library(tidyverse)
+library(openintro)
+acs_df <- openintro::acs12
+```
+
+```{r}
+#| document: show
+subset_df <- acs_df |>
+  select(income, age, gender, hrs_work, time_to_work) |>
+  filter(gender == "female")
+```
+
+###### Question
+
+::: question
+Using the above code as an example, use the `select()` function to keep the variables `married`, `race`, and `edu`. Use the template code below as a guide to help you select the columns.
+:::
+
+
+```{r}
+#| eval: false
+#| document: template
+# CODE TEMPLATE
+MRE_df <- acs_df |> 
+  select(married, race, edu)
+```
+
+###### Question
+
+::: question
+Select the following variables: `citizen`, `time_to_work`, and `lang`.
+:::
+
+```{r}
+CTL_df <- acs_df |> 
+  select(citizen, time_to_work, lang)
+```
+
+```{r}
+acs_df |>
+  filter(gender == "female")
+```
+
+
+###### Question
+
+::: question
+Use the template below to only keep observations where `time_to_work` is greater than or equal to 35 minutes **and** `income` is strictly greater than \$50,000.
+:::
+
+
+```{r}
+#| eval: false
+#| document: template
+# CODE TEMPLATE
+acs_df |>
+  filter( time_to_work >= 35 & income > 50000)
+```
+
+###### Question
+
+::: question
+Use the `mutate()` command to generate a new variable in the `subset_df` data frame that measures age in months instead of years.
+:::
+
+```{r}
+subset_df <- subset_df |>
+  mutate(income_1000 = income / 1000)
+
+subset_df <- subset_df |>
+  mutate(age_m = age * 12)
+```
+
+
+###### Question
+
+::: question
+Use the template below to arrange the `subset_df` data frame by the `hrs_work` variable.
+:::
+
+
+```{r}
+#| eval: false
+#| document: template
+# CODE TEMPLATE
+subset_df |>
+  arrange(hrs_work)
+```
+
+###### Question
+
+::: question
+Generate code that will arrange the `subset_df` data frame by `time_to_work` in descending order.
+:::
+
+```{r}
+subset_df |>
+  arrange(desc(time_to_work))
+```
+
+
+###### Question
+
+::: question
+Using the template below, select the variables `hrs_work`, `income`, and `married`, and keep observations where `income` is less than \$ 30,000.
+:::
+
+```{r}
+#| eval: false
+#| document: template
+# CODE TEMPLATE
+acs_df |> 
+  select(hrs_work, income, married) |>
+  filter(income < 30000)
+```
+
+###### Question
+
+::: question
+Use the pipe operator to generate a variable that measures income in increments of \$10,000 and then arranges the data by `hrs_work`.
+:::
+
+```{r}
+acs_df |>
+  mutate(income_10000 = income/10000) |>
+  arrange(hrs_work)
+```
+

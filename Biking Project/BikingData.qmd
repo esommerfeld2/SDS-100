@@ -1,0 +1,34 @@
+---
+title: "Biking Data"
+format: html
+editor: visual
+---
+
+# Rotation 1: Selection of Data
+
+## Introduction to the Data
+
+```{r}
+#| echo: false 
+#| warning: false
+#| eval: false
+raw_bike <- "SeoulBikeData.csv"
+bike <- read_csv(raw_bike, locale=locale(encoding="latin1"))
+bikes <- clean_names(bike)
+```
+
+The data comes from [here](https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand). This is data collected by the Seoul Metropolitan Government on their bike rental service Ddareungi. Each row is an hour out of the day, the columns summarize what the conditions were like at that hour. The data was recorded for 24 hours each day. For example in the first row on January 12, 2017 254 bikes were rented at midnight. Meaning 254 were currently not checked into the bike rental service and were being used by customers. The temperature was -5.2 degrees Celsius, humidity was at 37%, the wind speed was 2.2 meters/second, visibility was at 2000, the dew point temperature was -17.6 degrees Celsius, there was no solar radiation, no rainfall, no snowfall, it was winter, not a holiday, and the bike rental service was open.
+
+Additionally here is some more information on the data[^1]. ![bike](bike.png)
+
+[^1]: It was collected from 2017-2018.
+
+Citation for source used to import data: mb67. (2022, March, 18). Trying to read CSV file , says "Error in nchar(x,"width") : invalid multibyte string, element 1" , how do fix this?. Stack Overflow. https://stackoverflow.com/questions/71532975/trying-to-read-csv-file-says-error-in-ncharx-width-invalid-multibyte-s Lab 9 formatting requriments: **Today** I will be using the `tidyverse()` package to wrangle *my own* data frame.
+
+# Rotation 2: Summary Statistics & Tables
+
+# Rotation 3: Basic Graphics
+
+# Rotation 4: Detailed Description of Dataset
+
+# Rotation 5: Ethics

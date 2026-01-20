@@ -1,0 +1,91 @@
+---
+title: "Lab 10"
+format: html
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+library(knitr)
+#Q2
+fruits <- tibble(
+  weekday = c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday"),
+  week1 = c("apple", "banana", "grapes", "orange", "pear")
+)
+fruits
+```
+
+```{r}
+#Q3
+fruits <- fruits |> mutate(week2 = sample(week1))
+#Q4
+kable(fruits)
+#Q5
+fruits <- fruits |> mutate(week3 = sample(week1))
+fruits <- fruits |> mutate(week4 = sample(week1))
+```
+
+```{r}
+#| label: tbl-fruits
+#| tbl-cap: "This is a table we are referencing in the text."
+kable(fruits)
+```
+
+This @tbl-fruits is the fruits per week.
+
+```{r}
+#| eval: false
+#so they didn't have the star wars data anywhere so I won't run this but it works look at second chunk
+starwars |>
+  group_by(species) |>
+  summarize(
+    n = n(), 
+    mean_height = mean(height, na.rm= TRUE),
+    sd_height = sd(height)
+  ) |>
+  arrange(desc(n)) |>
+  head() |>
+  kable(digits = round(1))
+```
+
+```{r}
+#| label: tbl-Penguins
+#| tbl-cap: "Table of Number of Penguins per species"
+#Q8
+library(palmerpenguins)
+#table
+penguins |>
+  group_by(species) |>
+  summarize(
+    n= n(),
+    mean_bill_length = mean(bill_length_mm, na.rm= TRUE),
+    mean_bill_depth = mean(bill_depth_mm, na.rm= TRUE)
+  ) |>
+  arrange(desc(n)) |>
+  head() |>
+  kable(digits = round(1))
+```
+
+This is my table on penguins @tbl-Penguins.
+
+```{r}
+#| label: fig-penguins
+#| fig-cap: "Bill length and bill depth in a scatterplot."
+ggplot(data= penguins,
+       mapping = 
+         aes(
+           x= bill_length_mm,
+           y= bill_depth_mm)) + geom_point()
+```
+
+I am talking about how much I love penguins look at my scatter plot @fig-penguins.
+
+```{r}
+#| label: fig-cute
+#| fig-cap: "I love penguins. Look at how cute they are"
+include_graphics("Penguins-are-cute.png")
+```
+
+Look at how cute baby penguins are @fig-cute.
+
+Code that could be useful in the future: write_csv(bikes, "//Users/ellasommerfeld/Desktop/bikes.csv")

@@ -1,0 +1,113 @@
+---
+title: 'Lab 1: Getting Started'
+format:
+  html:
+    embed-resources: true
+editor: source
+---
+
+###### Question
+
+::: question
+Copy and paste the code below into the console pane, and press the <kbd>Enter</kbd> key to run the code. 
+If your installation of R is working correctly, you should see the R version printed out, and a message indicating that your version of R is up do date (like the message seen below).
+:::
+
+
+```{r check_r_version}
+#| document: show
+r_version_info <- R.Version()
+if (all(as.numeric(r_version_info$major) >= 4, 
+        as.numeric(r_version_info$minor) > 3
+        )
+    ) {
+  msg <- "✔ Your version of R is up to date!"
+} else {
+  msg <- "✖ Your version of R is out of date; You should update to version 4.3 now."
+}
+cat(r_version_info$version.string, msg, sep="\n")
+```
+
+###### Question
+
+::: question
+Copy and paste the R code below into the console and press the <kbd>Enter</kbd> key to run the code. 
+If you have configured RStudio correctly by following the instructions above, you should see a message that says "✔ RStudio is correctly configured!". 
+:::
+
+
+```{r}
+rstudio_config <- jsonlite::fromJSON(paste0(rstudio.prefs::rstudio_config_path(),
+                                            "/rstudio-prefs.json")
+                                     )
+options_set <- c(
+  rstudio_config$save_workspace == "never",
+  rstudio_config$load_workspace == FALSE,
+  rstudio_config$restore_last_project == FALSE,
+  rstudio_config$restore_source_documents == FALSE,
+  rstudio_config$check_for_updates == FALSE,
+  rstudio_config$color_preview == FALSE,
+  rstudio_config$rmd_viewer_type == "pane",
+  rstudio_config$rmd_chunk_output_inline	== FALSE
+  )
+
+if (all(options_set)) {
+  cli::cli_alert_success("RStudio is correctly configured!")
+} else {
+  cli::cli_alert_danger("RStudio settings have not been correctly configured.")
+}
+```
+
+###### Question
+
+::: question
+Copy and paste the R code below into the console and press the <kbd>Enter</kbd> key to run the code. 
+If an appropriate version of the `tidyverse` package is properly installed, you should see a message that says "✔ tidyverse is installed and relatively up-to-date."
+:::
+
+
+```{r check_tidyverse}
+#| document: show
+has_tidyverse <- suppressPackageStartupMessages(require(tidyverse))
+
+if (has_tidyverse) {
+  tidyverse_version <- installed.packages() |>
+    as_tibble() |>
+    filter(Package == "tidyverse") |>
+    pull(Version) 
+  
+  if (tidyverse_version > 1.3) {
+    cli::cli_alert_success("tidyverse is installed and relatively up-to-date.")
+  } else {
+    cli::cli_alert_danger("tidyverse is installed but it is not up-to-date. Please update your packages.")
+  }
+} else {
+  ui_oops("tidyverse could not be loaded.")
+}
+```
+
+###### Question
+
+::: question
+Copy and paste the code below into your R console, and press the <kbd>Enter</kbd> key to run the code.
+If your project is set up correctly, you should see a message saying "Your project is in a good place" (like the one shown in the image below).
+:::
+
+
+```{r check_project}
+#| document: show
+project <- tryCatch(usethis:::proj_path(), error = function(e) FALSE)
+
+if (!isFALSE(project)) {
+  print(project)
+  path_bad <- grepl(pattern = "Downloads|Desktop|tmp|iCloud", project)
+  if (!path_bad) {
+    cli::cli_alert_success("Your project is in a good place.")
+  } else {
+    cli::cli_alert_danger("Your project is in a bad place. Please consider moving it to a safer location.")
+  }
+} else {
+    cli::cli_alert_danger("No project environment detected. Make sure you create and open an R project for SDS 100.")
+}
+```
+

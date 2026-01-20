@@ -1,0 +1,233 @@
+---
+title: 'Lab 7: Importing Data'
+format:
+  html:
+    embed-resources: true
+editor: source
+knitr:
+  opts_chunk:
+    message: false
+---
+
+###### Question
+
+::: question
+Use the `library()` function to load the `tidyverse`, `janitor`, and `googlesheets4` packages.
+:::
+
+```{r}
+library(janitor)
+library(tidyverse)
+library(googlesheets4)
+```
+
+
+###### Question
+
+::: question
+Create a new object in R called `file_location` and assign the URL to the `pollster-ratings` CSV to it.
+
+Confirm that this worked by typing `file_location` so that R displays the URL. 
+:::
+
+```{r}
+file_location <- "https://raw.githubusercontent.com/fivethirtyeight/data/master/pollster-ratings/pollster-ratings.csv"
+file_location
+```
+
+
+###### Question
+
+::: question
+Use `read_csv()` to load the `pollster-ratings` data into R. 
+Save the resulting object as `pollster_raw`. 
+:::
+
+```{r}
+pollster_raw <- read_csv(file_location)
+```
+
+
+###### Question
+
+::: question
+
+Use `glimpse()` to check the number of rows and columns of `pollster_raw`, and list the names of the variables.
+
+:::
+
+```{r}
+glimpse(pollster_raw)
+```
+
+
+###### Question
+
+::: question
+Use `clean_names()` to santize the variable names in `pollster_raw`. 
+Save the resulting object as `pollster_clean`. 
+:::
+
+```{r}
+pollster_clean <- clean_names(pollster_raw)
+```
+
+
+###### Question
+
+::: question
+Use `glimpse()` to display a listing of the names of the variables. 
+What do you notice about the how the variable names are stored?
+:::
+
+```{r}
+glimpse(pollster_clean)
+```
+
+Everything is lower case with underscores between words.
+
+###### Question
+
+::: question
+Import this dataset and then clean up the column names.
+Call the imported data `av_data`.
+
+:::
+
+```{r}
+av_file <- "https://raw.githubusercontent.com/fivethirtyeight/data/master/avengers/avengers.csv"
+av_raw <- read_csv(av_file)
+av_data <- clean_names(av_raw)
+glimpse(av_data)
+```
+
+
+###### Question
+
+::: question
+How many rows and columns are in the data? 
+:::
+
+Rows= 173
+Columns= 21
+
+###### Question
+
+::: question
+Do current characters have a higher average number of appearances than retired ones? 
+Use numerical summaries to address this question.
+:::
+
+```{r}
+av_data |>
+  group_by(current) |>
+  summarize(mean_app = mean(appearances))
+```
+
+Yes.
+
+###### Question
+
+::: question
+Create a visualization to investigate the relationship between the number of appearances and whether the hero is current. 
+What do you notice?
+:::
+
+```{r}
+ggplot(
+  data = av_data,
+  mapping = aes(x= current,
+               y= appearances)
+) +
+  geom_point()
+```
+
+
+###### Question
+
+::: question
+Finally, create the following trivariate visualization: 
+:::
+
+```{r}
+g <- ggplot(
+  data = av_data,
+  mapping = aes(x= appearances,
+               y= years_since_joining,
+               color= current)
+) +
+  geom_point(aes(fill= current))
+g <- g + scale_y_continuous(name= "Years since Joining")
+ g <- g + scale_x_continuous(name= "Number of Apperances")
+
+g
+```
+
+###### Question
+
+::: question
+Navigate to the Google Sheet and save the URL as `gapminder_loc`. 
+Confirm that this worked by typing `gapminder_loc` to display the URL. 
+:::
+
+```{r}
+gapminder_loc <- "https://docs.google.com/spreadsheets/d/1U6Cf_qEOhiR9AZqTqS3mbMF3zt2db48ZP5v3rkrAEJY/edit#gid=780868077"
+
+gapminder_loc
+```
+
+
+###### Question
+
+::: question
+Earlier in this part of the lab, we stored the location of the Google Sheet as 
+the object `gapminder_loc`. 
+Use this variable with `read_sheet()` and 
+`clean_names()` to store the first page of this Google Sheet as the object 
+`gm_data`.
+:::
+
+```{r}
+gap_data <- read_sheet(gapminder_loc)
+```
+
+
+###### Question
+
+::: question
+Above, we discussed the difference between `read_sheet()` and `read_csv()`. 
+Copy your code from the previous answer into a new code chunk below. Then, replace 
+`read_sheet()` with `read_csv()` and `gm_data` with `gm_data2`, and run the code (note this command may take a few moments to run).
+
+What happens when you use `read_csv()` instead of `read_sheet()` on a Google Sheet? _Hint:_ Consider the number of rows and columns. Is this what you expect?
+:::
+
+```{r}
+gm_data <- clean_names(gap_data)
+```
+
+```{r}
+gap_data2 <- read_csv(gapminder_loc)
+```
+
+There are 162 rows and 796 columns and that is way more than what we would expect.
+
+###### Question
+
+::: question
+Download and read in the `cirrhosis` dataset from your local machine using the `read_csv()` function. Then clean the column names.
+:::
+
+file_c <- "cirrhosis.csv"
+data_c <- read_csv(file_c)
+data_clean <- clean_names(data_c)
+
+###### Question
+
+::: question
+Use the `read_csv()` or `read_sheet()` function to read data from your data checks into R.
+:::
+
+Now you are ready to start using your data visualization and data wrangling skills! This step is often called [exploratory data analysis](https://r4ds.hadley.nz/eda#introduction), and is how we get a good understanding of how our data behaves before we dive into more complicated tasks.
+
+

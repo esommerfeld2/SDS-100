@@ -1,0 +1,242 @@
+---
+title: 'Lab 6: Polishing figures'
+format:
+  html:
+    embed-resources: true
+editor: source
+knitr:
+  opts_chunk:
+    message: false
+---
+
+###### Question
+
+```{r load}
+#| code-fold: false
+#| document: show
+library(tidyverse)
+library(fivethirtyeight)
+```
+
+###### Question
+
+::: question
+Use the data wrangling skills you learned in [Lab 4](lab_04_wrangling.qmd) (Hint: `filter()`) to restrict the data set to 1) only those majors that belong to the `major_category` values of `Computers & Mathematics` and `Engineering`, and 2) only those majors with at least 5,000 `total` graduates.
+
+To avoid overwriting `college_recent_grads`, assign the resulting data frame to a new object called `college_majors`.
+:::
+
+```{r}
+?filter
+```
+
+
+```{r}
+college_recent_grads <- college_recent_grads
+college_majors <- college_recent_grads |> filter(total>=5000) |> filter(major_category == "Engineering" | major_category == "Computers & Mathematics")
+```
+
+
+
+###### Question
+
+::: question
+Use the `geom_col()` function to create a **ggplot** object called `g` that is a bar graph showing the total number of recent graduates in each `major`.
+Be sure to map `major` and `total` to the `x` and `y` aesthetics, respectively, in the call to `ggplot()` (i.e., *not* in the call to `geom_col()`).
+Don't worry about colors, labels, or anything else just yet.
+:::
+
+```{r}
+ggplot(
+  data = college_majors,
+  mapping = aes(
+    x = major, 
+    y= total)
+) + 
+  geom_col()
+```
+
+
+###### Question
+
+::: question
+Add a call to `geom_col()` to `g` again.
+This time, map the `fill` aesthetic to the `sharewomen` variable within `geom_col()`.
+
+Save the resulting plot as `g` (so you are overwriting the previous `g`).
+
+Hint: Make sure you use `aes()` *inside* your call to `geom_col()`!
+:::
+
+```{r}
+ggplot(
+  data = college_majors,
+  mapping = aes(
+    x = major, 
+    y= total)
+) + 
+  geom_col(aes(fill= sharewomen))
+```
+
+
+###### Question
+
+::: question
+Add `aes()` to `g` and use the `fct_reorder()` function to reset the `x` aesthetic so that the bars for `major` appear in order according to the value of `total`.
+:::
+
+```{r}
+ggplot(
+  data = college_majors,
+  mapping = 
+    aes(fct_reorder(major, total), total,)
+) + 
+  geom_col(aes(fill= sharewomen))
+```
+
+###### Question
+
+::: question
+Use the `labs()` function to add a title, subtitle, and caption to `g`.
+Remember to assign the output back to `g` (i.e., overwrite/update `g`).
+:::
+
+```{r}
+g <- ggplot(
+  data = college_majors,
+  mapping = 
+    aes(fct_reorder(major, total), total,)
+) + 
+  geom_col(aes(fill= sharewomen))
+
+g+labs(title = "Undergraduate majors in computing and engineering",
+       subtitle = "Majors with at least 5,000 graduates, 2010-2012", 
+       caption = "Source: American Community Survey")
+```
+
+
+###### Question
+
+::: question
+Use `scale_fill_viridis_c()` to specify the viridis color palette for the fill color.
+
+Also specify the `name` argument to something human-readable (e.g., `% Women`).
+:::
+
+```{r}
+g <- ggplot(
+  data = college_majors,
+  mapping = 
+    aes(fct_reorder(major, total), total,)
+) + 
+  geom_col(aes(fill= sharewomen))
+
+g <- g + labs(title = "Undergraduate majors in computing and engineering",
+       subtitle = "Majors with at least 5,000 graduates, 2010-2012", 
+       caption = "Source: American Community Survey")
+
+g <- g + scale_fill_viridis_c()
+```
+
+? ON WOMEN LABEL
+
+###### Question
+
+::: question
+Use `scale_x_discrete()` to suppress the horizontal axis label by setting the `name` argument to `NULL`.
+:::
+
+```{r}
+
+g <- ggplot(
+  data = college_majors,
+  mapping = 
+    aes(fct_reorder(major, total), total,)
+) + 
+  geom_col(aes(fill= sharewomen))
+
+g + labs(title = "Undergraduate majors in computing and engineering",
+       subtitle = "Majors with at least 5,000 graduates, 2010-2012", 
+       caption = "Source: American Community Survey")
+
+g + scale_fill_viridis_c()
+
+g+ scale_x_discrete(name= NULL)
+
+```
+
+
+###### Question
+
+::: question
+Use the `labels` argument within the `scale_y_continuous()` function to force the numbers to show in the format provided by the `label_comma()` function from the **scales** package.
+
+Also improve the axis label by setting the `name` argument to `scale_y_continuous()`.
+:::
+
+```{r}
+g <- ggplot(
+  data = college_majors,
+  mapping = 
+    aes(fct_reorder(major, total), total,)
+) + 
+  geom_col(aes(fill= sharewomen))
+
+g <- g + labs(title = "Undergraduate majors in computing and engineering",
+       subtitle = "Majors with at least 5,000 graduates, 2010-2012", 
+       caption = "Source: American Community Survey")
+
+g <- g + scale_fill_viridis_c(name= "% Women")
+
+g <- g+ scale_x_discrete(name= NULL) 
+
+g <- g + scale_y_continuous(labels= scales::label_comma(), name= "total number of people with major")
+
+g
+
+```
+
+###### Question
+
+::: question
+Pass the `scales::label_wrap()` function to the `labels` argument in `scale_x_discrete()` to wrap the major field names to 25 characters.
+:::
+```{r}
+g <- g + scale_x_discrete(labels= scales::label_wrap(25))
+
+g
+```
+
+
+###### Question
+
+::: question
+Use the `coord_flip()` function to flip the coordinate axes.
+:::
+
+```{r}
+g <- g + coord_flip(
+)
+g
+```
+
+###### Question
+
+::: question
+Use the `facet_wrap()` function to create facets for each `major_category`.
+Be sure to set the `scales` and `ncol` arguments as specified above.
+:::
+
+```{r}
+#| fig-height: 8
+
+g <- g + 
+  theme(
+    axis.text.y = element_text(size = rel(0.7))
+  )
+
+g <- g + facet_wrap(vars(major_category), scales = "free_y", ncol = 1)
+
+g
+```
+

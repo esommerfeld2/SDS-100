@@ -1,0 +1,43 @@
+---
+title: "SDS 291: Citations in Quarto"
+format: 
+  pdf:
+    geometry: 
+      - left=1in
+      - right=1in
+      - top=1in
+      - bottom=1in
+bibliography: sources.bib
+---
+
+### Building a .bib file
+
+Before you can create in-text citations and construct a bibliography in Quarto, you need to first construct a .bib file. This file stores you citations in a way that LaTeX (the software that helps prepare and render Quarto documents) can identify them and construct both in-text citations and the bibliography. In the long term, I suggest that you get familiar with Zotero or some other citation management software; for this class, you can use [Zotero's online tool](https://zbib.org/) to construct a .bib file.
+
+To build your bibliography using this online tool, you will:
+
+1. Enter links (e.g., URLs or DOIs) for each article and (text)book you will be using into the search tool and click "cite". 
+2. Scroll down to the bottom of the page to access the list of all of your citations and to select the desired citation style. Feel free to use whatever citation style you prefer/are most comfortable with. 
+3. Once you have a complete bibliography, scroll down further to where the text says "Copy to Clipboard." Click the down arrow and select the option "Download Bibtex" to download your file.
+
+You can change the file name to anything you want, but make sure you move this .bib file to the same folder as the .RMD file. Then, in the preamble at the start of your Quarto document, make sure you include the line "bibliography: FILENAME.bib". This tells Quarto where to look for the citation information.
+
+### In text citations
+
+To include a citation in text, you need to put the citation reference (also called the "citation key") in brackets with the \@ symbol in front of it. For example [@cook_marginal_2023]. If you want to cite multiple sources at once include them both in brackets with a semi-colon in between them [@cook_marginal_2023; @abudu_quantitative_2020]. You can open the .bib file manually in either a text reader (notepad, for example) or on a citation management page. This will tell you what text to include to load this data.
+
+If we want the author name in the text, and only the year in parentheses, we just remove the brackets. For example, @cook_marginal_2023 propose a regression analysis approach for clustered interval-censored data. 
+
+If I only want to include the year, I can add a dash in front of the citation (in brackets) to just have the year in parenthesis. For example, Cook, Lu, and Wang propose a regression analysis approach for clustered interval-censored data [-@cook_marginal_2023].
+
+### Constructing a bibliography
+
+Quarto will automatically construct a bibliography form the sources you cite in the text. Note that even though the .bib file has 3 citations, only 2 are included in the bibliography because in the document I only cite 2 sources. The code below tells LaTeX to indent all lines of a citation after the first line, which abides by the citation style being used (APA).
+
+# Bibliography
+
+```{=tex}
+\setlength{\parindent}{-0.2in}
+\setlength{\leftskip}{0.2in}
+\setlength{\parskip}{8pt}
+```

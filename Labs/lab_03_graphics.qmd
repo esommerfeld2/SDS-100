@@ -1,0 +1,135 @@
+---
+title: 'Lab 3: Basic Data Visualizations'
+format:
+  html:
+    embed-resources: true
+editor: source
+knitr:
+  opts_chunk:
+    message: false
+---
+
+###### Question
+
+::: question
+Use the `library()` function to load the `tidyverse` package.
+Then run `search()`, and confirm that you see `package:tidyverse` in the output. 
+:::
+```{r}
+library(tidyverse)
+```
+
+
+
+![](https://freesvg.org/img/librarian_by_Juhele.png)
+
+It's worth reflecting for a moment on the distinction between *installing* and *loading* a package. 
+By way of analogy, consider the difference between buying a book and reading it. 
+
+- Installing a package is like buying a book and putting it on your bookshelf. Once you have it, you don't need to buy another copy. So **you only have to install a package once**. You may eventually need to upgrade the book if a 2nd edition comes out, but once it's on your bookshelf, it's always available to you if you want it. However, the book is still *on your bookshelf* and not in your brain. Therefore, you can't actually use it. 
+- Loading a package (via the `library()` function) is like taking the book off the shelf, placing it on your desk and opening it up. Now all of the information in that book is available to you. Once it's on your desk, it's available to you for as long as the book is on your desk. However, when you close your R session, all the books go back on the shelf! So **you have to `library()` a package each time you open a new R session**. 
+
+At the same time, you don't want to `library()` more packages than you need, since then your desk will become cluttered. 
+
+
+###### Question
+
+::: question
+Use the `library()` function to load the `palmerpenguins` package.
+Then run `search()`, and confirm that you see `package:palmerpenguins` in the output. 
+:::
+```{r}
+library(palmerpenguins)
+```
+
+
+###### Question
+
+::: question
+Modify the code snippet above to create a histogram for the `bill_length_mm` variable. 
+:::
+```{r}
+ggplot(
+  data = penguins,
+  mapping = aes(x = flipper_length_mm)
+) + 
+  geom_histogram()
+```
+
+
+
+###### Question
+
+::: question
+Use the `geom_density()` function to modify the code snippet above to create a **density plot** for the `bill_length_mm` variable. 
+:::
+
+```{r}
+ggplot(
+  data = penguins,
+  mapping = aes(x = flipper_length_mm)
+) + 
+  geom_density()
+```
+
+
+###### Question
+
+::: question
+Use the `geom_density()` function to create a **density plot** for the `bill_length_mm` variable, and use the `fill` aesthetic to separate the distributions by `island`. 
+:::
+
+```{r}
+ggplot(
+  data = penguins,
+  mapping = aes(
+    x = flipper_length_mm,
+    fill = island
+  )
+) + 
+  geom_density()
+```
+
+
+###### Question
+
+::: question
+Use the `facet_wrap()` function to create a **density plot** for the `bill_length_mm` variable, separating the facets by `island`. 
+:::
+
+```{r}
+ggplot(
+  data = penguins,
+  mapping = aes(
+    x = flipper_length_mm
+  )
+) + 
+  geom_density() +
+  facet_wrap(vars(island), ncol = 1)
+```
+
+
+###### Question
+
+::: question
+Use `ggplot2` to create a plot that looks like @fig-example. 
+:::
+
+```{r}
+ggplot(
+  data = penguins,
+  mapping = aes(
+    x = bill_length_mm,
+    y = flipper_length_mm,
+    color = species,
+    size = body_mass_g,
+  )
+) + 
+  geom_point() +
+  facet_wrap(vars(island), nrow = 1)
+```
+ 
++geom_boxplot = boxplot for ggplot
+
+```
+
